@@ -124,3 +124,11 @@ html {
 
 
 .md-header__source, .md-nav__source { display: none; }
+
+/* Dark palette for the structure diagram. */
+[data-md-color-scheme="slate"] {
+  --hurl-structure-0-back: #27272c;
+  --hurl-structure-1-back: #27272c;
+  --hurl-structure-2-back: #27272c;
+  --hurl-structure-3-back: #27272c;
+}

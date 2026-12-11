@@ -1,4 +1,6 @@
-site_name: hh200-docs
+site_name: hh200
+site_description: A small language for testing HTTP servers, from one request to thousands of virtual users.
+site_url: https://hh200-docs.pages.dev/
 repo_url: https://github.com/tbmreza/hh200-docs
 edit_uri: edit/main/docs/
 
@@ -6,21 +8,106 @@ theme:
   name: material
   features:
     - content.action.edit
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.highlight
+    - search.suggest
+    - toc.follow
   icon:
     logo: material/hand-okay
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: pink
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: pink
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/tbmreza/hh200
+      name: hh200 on GitHub
+    - icon: fontawesome/brands/npm
+      link: https://www.npmjs.com/package/@mauikut/hh200
+      name: hh200 on npm
+
+nav:
+  - Home: index.md
+  - Why hh200: why.md
+  - Getting started:
+      - Installation: getting-started/index.md
+      - Your first script: getting-started/first-script.md
+  - Language:
+      - Script structure: language/index.md
+      - Variables & captures: language/variables.md
+      - Asserts & expressions: language/asserts.md
+  - Using hh200:
+      - CLI reference: usage/cli.md
+      - Load testing: usage/load-testing.md
+      - curl snippets: usage/curl.md
+      - HTTPS: usage/https.md
+      - Dashboard & runs: usage/dashboard.md
+      - Editors, LSP & MCP: usage/editors.md
+  - Examples:
+      - examples/index.md
+      - Hello world: examples/001-hello-world.md
+      - Log in, then call the API: examples/login-flow.md
+      - Email with an attachment: examples/email-attachment.md
+  - Project:
+      - Design decisions: project/design.md
+      - Roadmap: project/roadmap.md
+      - Contributing: contributing/index.md
+      - Database schema: contributing/database-schema.md
+      - License & citation: license.md
 
 plugins:
-    - search
-    - mermaid2
+  - search
+  - mermaid2
+  - redirects:
+      redirect_maps:
+        001-getting-started.md: getting-started/index.md
+        002-running-distributed.md: usage/load-testing.md
+        003-license.md: license.md
+        examples/download-file.md: examples/index.md
 
 markdown_extensions:
   - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
   - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.tasklist:
       custom_checkbox: true
 
